@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Troco</title>
+<style>
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:white;
+}@keyframes bg{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+.container{ background:rgba(255,255,255,0.1); backdrop-filter:blur(15px); padding:30px; border-radius:20px; width:320px; box-shadow:0 15px 35px rgba(0,0,0,0.4); animation:fade 1s ease; }
+
+@keyframes fade{ from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+h1{ text-align:center; margin-bottom:20px; }
+
+input{ width:100%; padding:12px; margin:8px 0; border:none; border-radius:10px; font-size:16px; }
+
+button{ width:100%; padding:12px; border:none; border-radius:10px; background:#00c6ff; background:linear-gradient(45deg,#00c6ff,#0072ff); color:white; font-size:16px; cursor:pointer; transition:0.3s; }
+
+button:hover{ transform:scale(1.05); box-shadow:0 5px 15px rgba(0,0,0,0.4); }
+
+.result{ margin-top:20px; font-size:15px; line-height:1.6; }
+
+.note{ background:rgba(255,255,255,0.1); padding:8px; border-radius:8px; margin-top:5px; animation:pop 0.4s ease; }
+
+@keyframes pop{ from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+
+</style>
+</head>
+<body><div class="container">
+<h1>Troco 💰</h1><input id="preco" type="number" placeholder="Valor da compra">
+<input id="pago" type="number" placeholder="Valor pago"><button onclick="calcular()">Calcular Troco</button>
+
+<div class="result" id="resultado"></div>
+</div><script>
+function calcular(){
+let preco=parseFloat(document.getElementById('preco').value);
+let pago=parseFloat(document.getElementById('pago').value);
+let resultado=document.getElementById('resultado');
+
+if(isNaN(preco)||isNaN(pago)){
+resultado.innerHTML="Preencha os valores";
+return;
+}
+
+if(pago<preco){
+resultado.innerHTML="Valor pago é menor que a compra";
+return;
+}
+
+let troco=pago-preco;
+let notas=[200,100,50,20,10,5,2,1];
+
+let html=`<b>Troco: R$ ${troco.toFixed(2)}</b><br><br>`;
+
+let resto=Math.floor(troco);
+
+notas.forEach(n=>{
+let qtd=Math.floor(resto/n);
+if(qtd>0){
+html+=`<div class="note">${qtd} nota(s) de R$ ${n}</div>`;
+resto=resto%n;
+}
+});
+
+resultado.innerHTML=html;
+}
+</script></body>
+</html>
